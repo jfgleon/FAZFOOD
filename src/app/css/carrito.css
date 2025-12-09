@@ -1,0 +1,178 @@
+/* ------------------------------------------- */
+/* ESTILOS ESPECÍFICOS DEL CHECKOUT/PAGO       */
+/* ------------------------------------------- */
+
+.checkout-section {
+    padding: 100px 0;
+    background-color: black; /* Fondo blanco */
+}
+
+/* El contenedor principal de la forma de pago, usa Grid para 3 columnas */
+.payment-form {
+    display: grid;
+    /* Define 3 columnas: 1. Detalles de Envío, 2. Pago, 3. Resumen */
+    grid-template-columns: 2fr 2fr 1.5fr; 
+    gap: 40px;
+    margin-top: 40px;
+    text-align: left;
+}
+
+/* Estilos para las columnas de información (Envío y Pago) */
+.shipping-details, .payment-details {
+    padding: 20px;
+    border: 1px solid #eee;
+    border-radius: 8px;
+    background-color: #fcfcfc;
+}
+
+/* Títulos de sección dentro del formulario */
+.payment-form h3 {
+    font-family: 'Oswald', sans-serif;
+    color: #e74c3c; /* Color de acento rojo de FAZFOOD */
+    border-bottom: 2px solid #eee;
+    padding-bottom: 10px;
+    margin-top: 0;
+    margin-bottom: 20px;
+}
+
+/* Estilos de los campos de formulario */
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+    color: #555;
+    font-size: 0.9em;
+}
+
+.form-group input[type="text"],
+.form-group input[type="tel"],
+.form-group textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-sizing: border-box; /* Incluye padding y borde en el ancho total */
+    font-size: 1em;
+}
+
+.form-row {
+    display: flex;
+    gap: 15px;
+}
+
+.form-row .form-group {
+    flex-grow: 1;
+}
+
+/* Métodos de pago (Radio buttons) */
+.payment-methods {
+    margin-bottom: 30px;
+}
+
+.payment-methods label {
+    margin-right: 20px;
+    cursor: pointer;
+    font-weight: normal;
+    color: #333;
+    /* Estilo para que se vea como un botón o chip */
+    padding: 8px 12px;
+    border: 1px solid #ccc;
+    border-radius: 20px;
+    transition: background-color 0.3s;
+}
+
+.payment-methods input[type="radio"] {
+    display: none; /* Oculta el radio button nativo */
+}
+
+.payment-methods input[type="radio"]:checked + label {
+    background-color: #e74c3c;
+    color: white;
+    border-color: #e74c3c;
+}
+
+.payment-methods i {
+    color: inherit; /* Hereda el color del label (blanco o negro) */
+    margin-right: 5px;
+}
+
+/* COLUMNA DE RESUMEN DEL PEDIDO */
+.order-summary {
+    background-color: #333; /* Fondo oscuro para el resumen */
+    color: white;
+    padding: 20px;
+    border-radius: 8px;
+    height: fit-content; /* Se ajusta a su contenido */
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.order-summary h3 {
+    color: white;
+    border-bottom-color: #555;
+}
+
+.summary-items {
+    padding-top: 10px;
+    border-bottom: 1px solid #555;
+    margin-bottom: 15px;
+    font-size: 0.95em;
+}
+
+.summary-item {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+}
+
+.summary-totals p {
+    display: flex;
+    justify-content: space-between;
+    margin: 5px 0;
+}
+
+.summary-totals .total {
+    font-family: 'Oswald', sans-serif;
+    font-size: 1.5em;
+    font-weight: bold;
+    border-top: 2px solid white;
+    padding-top: 10px;
+    margin-top: 15px;
+}
+
+/* Botón de Pago Final */
+.btn-pay-now {
+    width: 100%;
+    background-color: #e74c3c; /* Color de acento rojo */
+    color: white;
+    border: none;
+    padding: 15px;
+    font-family: 'Oswald', sans-serif;
+    font-size: 1.2em;
+    text-transform: uppercase;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    margin-top: 15px;
+}
+
+.btn-pay-now:hover {
+    background-color: #c0392b;
+}
+
+.btn-pay-now span {
+    margin-left: 10px;
+}
+
+/* Estilos Responsivos */
+@media (max-width: 992px) {
+    .payment-form {
+        grid-template-columns: 1fr; /* Una sola columna en tabletas */
+    }
+    .order-summary {
+        order: -1; /* Mueve el resumen al inicio en pantallas pequeñas */
+    }
+}

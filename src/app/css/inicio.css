@@ -1,0 +1,287 @@
+/* Variables CSS para facilitar cambios */
+:root {
+    --color-dark-bg: #000000;         /* Fondo Negro Puro */
+    --color-text-light: yellow;      /* Texto Blanco */
+    --color-accent-red: #d94132;      /* Rojo para teléfono/botón RESERVAR */
+    --color-accent-yellow: #fddb00;   /* Amarillo para texto decorativo y acentos */
+    --color-accent-green: red;    /* Verde para botón ORDENAR */
+    --color-gray-text: white;          /* Gris claro para descripciones */
+    
+    /* Fuentes: Debes importarlas en tu HTML desde Google Fonts */
+    --font-heading: 'Oswald', sans-serif; 
+    --font-script: 'Satisfy', cursive; 
+    --font-body: sans-serif;
+}
+
+/* 1. Reset Básico y Body */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-body);
+    background-color: var(--color-dark-bg);
+    color: var(--color-text-light);
+    line-height: 1.6;
+    overflow-x: hidden; /* Previene scroll horizontal por elementos absolutos */
+}
+
+/* Estilos de Enlaces y Botones */
+a {
+    color: var(--color-text-light);
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+.btn {
+    padding: 10px 20px;
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border-radius: 5px;
+}
+
+/* Estilo del botón RESERVAR (Rojo) */
+.btn-reserve {
+    background-color: var(--color-accent-red);
+    color: var(--color-text-light);
+    padding: 10px 25px;
+}
+
+/* Estilo del botón ORDENAR AHORA (Verde) */
+.btn-order {
+    display: inline-block;
+    background-color: var(--color-accent-green);
+    color: var(--color-text-light);
+    padding: 15px 40px;
+    margin-top: 30px;
+    border-radius: 5px;
+    font-size: 16px;
+}
+
+/* 2. Cabecera (Header) - Diseño en dos barras */
+.main-header {
+    background-color: var(--color-dark-bg);
+    padding: 0 50px;
+    position: relative;
+    z-index: 10;
+}
+
+/* Barra Superior (Top Bar) */
+.top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0;
+    /* La línea divisoria se ve en la imagen original */
+    border-bottom: 1px solid #1a1a1a; 
+}
+
+.support-info {
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+}
+
+.phone-number {
+    color: var(--color-accent-red);
+    font-weight: bold;
+    margin-left: 15px;
+}
+
+.phone-number i {
+    margin-right: 5px;
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.search-icon {
+    color: var(--color-gray-text);
+    font-size: 14px;
+}
+
+.cart-icon {
+    font-size: 18px;
+    color: var(--color-text-light);
+}
+
+/* Navegación Principal */
+.main-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0;
+}
+
+.logo {
+    font-family: var(--font-heading);
+    font-size: 28px;
+    color: var(--color-text-light);
+}
+
+.main-nav ul {
+    display: flex;
+    gap: 30px;
+    margin-right: auto; /* Mueve el logo a la izquierda si el nav está centrado */
+    margin-left: 40px;
+}
+
+.main-nav ul li a {
+    font-size: 16px;
+    padding: 5px 0;
+    text-transform: uppercase;
+    color: var(--color-text-light);
+}
+
+
+/* 3. Sección Hero (Burger) */
+.hero-burger {
+    position: relative;
+    height: 80vh; 
+    display: flex;
+    align-items: center;
+    padding: 50px;
+    background-color: var(--color-dark-bg);
+}
+
+/* Contenido de texto (Izquierda) */
+.content-left {
+    flex: 1;
+    z-index: 2; 
+    max-width: 50%;
+}
+
+.title-main {
+    font-family: var(--font-heading);
+    font-size: 150px;
+    line-height: 0.9;
+    font-weight: 900;
+    color: var(--color-text-light);
+    letter-spacing: 5px;
+}
+
+.description {
+    color: var(--color-gray-text);
+    margin-top: 50px;
+    max-width: 400px;
+    font-size: 15px;
+}
+
+
+/* 4. Imagen y Elementos Decorativos (Derecha) */
+.image-right {
+    flex: 1;
+    position: center; /* Permite posicionar la hamburguesa sobre el fondo */
+    top: 0;
+    right: 1000px;
+    bottom: 0;
+    width: 700%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* La imagen de la hamburguesa debe ser un PNG con fondo transparente */
+.burger-image {
+    max-width: 800%;
+    max-height: auto;
+    object-fit: contain;
+    position: absolute;
+    bottom: -10vh; 
+    z-index: 3;
+}
+
+/* Texto Decorativo 'Burger' (cursiva) */
+.decorative-text {
+    position: absolute;
+    top: 10px; 
+    right: 300px; 
+    font-family: var(--font-script);
+    font-size: 50px;
+    color: var(--color-accent-yellow);
+    transform: rotate(5deg); 
+    opacity: 0.9;
+    z-index: 4;
+    pointer-events: none; /* Ignora el texto para hacer clic en lo que esté debajo */
+}
+
+/* Etiqueta de Descuento 50% OFF */
+.discount-badge {
+    position: absolute;
+    top: 50px;
+    right: 50px;
+    background-color: var(--color-accent-yellow);
+    color: var(--color-dark-bg);
+    border-radius: 50%;
+    width: 120px;
+    height: 120px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    font-family: var(--font-heading);
+    z-index: 5;
+    padding: 10px;
+    transform: rotate(5deg);
+}
+
+.discount-value {
+    font-size: 40px;
+    font-weight: 900;
+    line-height: 1;
+}
+
+.discount-label {
+    font-size: 24px;
+    font-weight: 700;
+    margin-top: -5px;
+}
+
+/* 5. Elementos Decorativos de Fondo (Hojas, Champiñón) */
+
+/* Hoja grande superior izquierda */
+.deco-leaf-top {
+    position: absolute;
+    top: 0;
+    left: -100px;
+    width: 250px;
+    height: 250px;
+    /* Necesitas una imagen de hoja transparente (PNG) aquí */
+    background: url('path/to/your/large-leaf.png') no-repeat center center/contain;
+    z-index: 1;
+    opacity: 0.7; /* Para que no distraiga demasiado */
+}
+
+/* Champiñón inferior izquierda */
+.deco-mushroom {
+    position: absolute;
+    bottom: -50px;
+    left: 20px;
+    width: 150px;
+    height: 150px;
+    /* Necesitas una imagen de champiñón transparente (PNG) aquí */
+    background: url('path/to/your/mushroom.png') no-repeat center center/contain;
+    z-index: 2;
+}
+
+/* Para agregar textura sutil al fondo negro (opcional) */
+.hero-burger::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    /* Imagen sutil de textura de puntos o ruido para el fondo */
+    background: url('path/to/your/black-texture.png'); 
+    opacity: 0.1;
+    z-index: 0;
+}
